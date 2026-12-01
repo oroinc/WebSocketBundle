@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.16.3
+
+- Fix `Gos\Component\WebSocketClient\Wamp\PayloadGenerator::encode()` raising a "float is not representable as an int" warning on PHP 8.5 for frames larger than 64 KB
+
 ## 3.16.2
 
 - Fix `Gos\Bundle\WebSocketBundle\Topic\TopicPeriodicTimer::clearPeriodicTimer()` failing with an undefined array key error when the topic has no registered periodic timers
