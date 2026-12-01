@@ -37,7 +37,7 @@ final class PayloadGenerator implements PayloadGeneratorInterface
             $payload = pack('n', $payload).pack('n*', $websocketPayload->getLength());
         } else {
             $payload = $payload << 7 | 127;
-            $payload = pack('n', $payload).pack('NN', ($websocketPayload->getLength() & 0xffffffff00000000) >> 32, $websocketPayload->getLength() & 0x00000000ffffffff);
+            $payload = pack('n', $payload).pack('J', $websocketPayload->getLength());
         }
 
         if (0x1 == $websocketPayload->getMask()) {
